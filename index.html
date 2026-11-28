@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="Wall Hop: hop a flag ball up a risograph-printed shaft, collect coins, open chests and fill your caderneta.">
-<meta name="theme-color" content="#1e2350">
+<meta name="theme-color" content="#f8f7f3">
 <link rel="icon" href="wall-hop-logo.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -57,7 +57,7 @@ body{height:100%;margin:0;color:var(--ink);font-family:var(--body);font-size:15p
 .chip{background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
 
 /* HUD */
-.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;pointer-events:none}
+.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(14px + env(safe-area-inset-top, 0px)) 14px 12px;pointer-events:none}
 .hud-height{font:800 32px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;padding:6px 12px 7px}
 .hud-height small{font:700 13px var(--mono);margin-left:3px;color:var(--ink-soft)}
 .hud-coins{display:flex;align-items:center;gap:7px;font:700 16px var(--mono);padding:7px 11px 7px 9px;margin-top:2px}
@@ -73,7 +73,7 @@ body{height:100%;margin:0;color:var(--ink);font-family:var(--body);font-size:15p
 /* Screens */
 .screen{position:absolute;inset:0;display:flex;align-items:safe center;justify-content:center;padding:calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));background:rgba(248,247,243,.18);overflow-y:auto}
 .screen > .card{flex:none;margin-block:auto}
-#menu{padding-top:calc(70px + env(safe-area-inset-top, 0px))}
+#menu{padding-top:calc(72px + env(safe-area-inset-top, 0px))}
 .card{position:relative;width:100%;max-width:340px;border-radius:18px;padding:26px 20px 20px;background:var(--paper);
   border:2.5px solid var(--ink);box-shadow:7px 7px 0 var(--blue);
   display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;animation:rise .3s cubic-bezier(.2,.9,.3,1.2)}
@@ -90,7 +90,7 @@ body{height:100%;margin:0;color:var(--ink);font-family:var(--body);font-size:15p
 .equipped b{font:700 12px var(--mono);color:var(--ink);letter-spacing:.08em;padding:2px 7px;border-radius:5px;background:var(--yellow);border:1.5px solid var(--ink)}
 
 /* Account chip + leaderboard button on the menu */
-.menu-top{position:absolute;top:calc(12px + env(safe-area-inset-top, 0px));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+.menu-top{position:absolute;top:calc(14px + env(safe-area-inset-top, 0px));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
 .acct{pointer-events:auto;display:flex;align-items:center;gap:9px;min-width:0;padding:4px 12px 4px 4px;border-radius:999px;
   background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .ava{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;
@@ -261,9 +261,12 @@ textarea{-webkit-user-select:text;user-select:text}
 #boot b{font:800 28px/1 var(--display);letter-spacing:-.04em;text-transform:uppercase;color:var(--ink);text-shadow:2px 2px 0 var(--pink)}
 #boot small{display:block;margin-top:6px;font:400 11px var(--mono);color:var(--ink-soft);text-align:center}
 
-/* solid ink strip behind the phone's status bar (same colour as theme-color), with a pink misprint line.
-   box-shadow on a 0-height strip draws nothing, so phones without a notch see no line at all. */
-.sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top, 0px);background:var(--ink);box-shadow:0 3px 0 var(--pink);z-index:65;pointer-events:none}
+/* status bar: the game's own background runs up under the clock and the phone fades it (theme-color = paper).
+   Home-screen app: the clock is always white there, so the light paper gets a soft shade behind it. */
+@media (display-mode: standalone){
+  body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top, 0px) + 10px);z-index:65;pointer-events:none;
+    background:linear-gradient(rgba(30,35,80,.4),rgba(30,35,80,0))}
+}
 
 /* app-musts polish */
 h1,h2,h3,.eyebrow{text-wrap:balance}
@@ -299,7 +302,6 @@ p{text-wrap:pretty}
 
 <div id="boot" role="status" aria-label="Loading"><div class="bshaft"><i></i></div><div><b>Wall Hop</b><small>inking the walls…</small></div></div>
 <button class="updbar" id="updbar" hidden>New version · tap to refresh</button>
-<div class="sbar" aria-hidden="true"></div>
 <div class="stage" id="stage">
   <canvas id="game" aria-label="Wall Hop game area"></canvas>
 
@@ -1466,7 +1468,7 @@ addEventListener('popstate', () => {
 });
 
 /* settings */
-const APP_VERSION = '1.4';
+const APP_VERSION = '1.5';
 let setView = 'main', setFrom = 'menu';
 const swHTML = (k,on,label) => `<button class="sw" role="switch" data-sw="${k}" aria-checked="${on}" aria-label="${label}"></button>`;
 const SET_VIEWS = {
