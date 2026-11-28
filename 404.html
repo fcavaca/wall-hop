@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f3">
+<title>Page not found · Wall Hop</title>
+<link rel="icon" href="/wall-hop/wall-hop-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Space+Mono:wght@400;700&family=Caveat:wght@700&display=swap">
+<style>
+:root{--paper:#f8f7f3;--paper-2:#ecebe4;--ink:#1e2350;--ink-soft:#5b6088;--blue:#4a68b5;--pink:#f2888b;--yellow:#f9cf6a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;place-items:center;padding:24px;color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;text-align:center;
+  background:radial-gradient(rgba(74,104,181,.12) 1px,transparent 1.4px) 0 0/7px 7px,var(--paper-2)}
+.card{max-width:360px;width:100%;background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--blue);padding:28px 22px 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.shaft{position:relative;width:150px;height:110px;border-left:12px solid var(--blue);border-right:12px solid var(--blue);box-shadow:-3px 0 0 var(--ink),3px 0 0 var(--ink);overflow:hidden}
+.shaft i{position:absolute;left:50%;top:-34px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--pink);border:2.5px solid var(--ink);box-shadow:3px 2px 0 var(--blue);animation:fall 1.6s cubic-bezier(.55,0,1,.45) infinite}
+@keyframes fall{to{transform:translateY(160px) rotate(220deg)}}
+.num{font:800 76px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;margin:0;text-shadow:4px 4px 0 var(--pink)}
+.eyebrow{margin:0;font:700 12px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.12em;background:var(--yellow);padding:3px 9px;border:1.5px solid var(--ink);transform:rotate(-2deg)}
+p{margin:0;color:var(--ink-soft);line-height:1.5}
+.note{font:700 24px Caveat,cursive;color:var(--ink);transform:rotate(-2deg)}
+a{width:100%;display:block;margin-top:6px;padding:13px 16px;border:2.5px solid var(--ink);border-radius:12px;background:var(--yellow);box-shadow:4px 4px 0 var(--ink);color:var(--ink);font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none}
+a:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.shaft i{animation:none;top:40px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="shaft" aria-hidden="true"><i></i></div>
+  <p class="eyebrow">Missed the wall</p>
+  <p class="num">404</p>
+  <p>This page fell down the shaft. There's nothing to climb here.</p>
+  <span class="note">try the real one ↓</span>
+  <a href="/wall-hop/">Back to Wall Hop</a>
+</main>
+</body>
+</html>

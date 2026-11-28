@@ -2,11 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="Wall Hop: hop a flag ball up a risograph-printed shaft, collect coins, open chests and fill your caderneta.">
+<meta name="theme-color" content="#f8f7f3">
 <link rel="icon" href="wall-hop-logo.svg" type="image/svg+xml">
-</head>
-<body>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Wall Hop">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wall Hop">
+<meta property="og:description" content="A one-button arcade climb in a risograph print style. Hop, dodge, collect flags.">
+<meta property="og:url" content="https://fcavaca.github.io/wall-hop/">
+<meta property="og:image" content="https://fcavaca.github.io/wall-hop/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Wall Hop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,6 +225,46 @@ kbd{font:700 11px var(--mono);border:1.5px solid var(--ink);border-radius:4px;pa
 .toast.show{animation:toastIn 2.6s ease both}
 @keyframes toastIn{0%{transform:translate(-50%,-34px) rotate(-8deg);opacity:0}12%{transform:translate(-50%,0) rotate(-2deg);opacity:1}86%{transform:translate(-50%,0) rotate(-2deg);opacity:1}100%{transform:translate(-50%,-18px) rotate(-2deg);opacity:0}}
 
+/* phone: no pull-to-refresh, no zoom, no accidental selecting */
+html,body{overscroll-behavior:none}
+body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea{-webkit-user-select:text;user-select:text}
+
+/* Settings panel */
+.setbody{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.srow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:12px 14px;border-radius:12px;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-align:left}
+.srow b{font:800 17px/1.1 var(--display);letter-spacing:-.02em}
+.srow small{display:block;font:400 11px var(--mono);color:var(--ink-soft);margin-top:3px}
+.srow input[type=range]{grid-column:1/-1;width:100%;margin:2px 0 0;height:26px;accent-color:var(--blue)}
+.sw{position:relative;width:50px;height:28px;border-radius:999px;border:2px solid var(--ink);background:var(--paper-2);cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);box-sizing:border-box;transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+.sw[aria-checked=true]{background:var(--yellow)}
+.sw[aria-checked=true]::after{transform:translateX(22px);background:var(--pink)}
+.slinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slink{border:2px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:3px 3px 0 var(--blue);padding:12px 10px;font:700 12px var(--mono);color:var(--ink);cursor:pointer;text-align:center;letter-spacing:.04em;text-transform:uppercase;transition:transform .08s,box-shadow .08s}
+.slink:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--blue)}
+.sver{text-align:center;font:400 11px var(--mono);color:var(--ink-soft);margin-top:2px}
+.prose{display:flex;flex-direction:column;gap:10px;text-align:left}
+.prose h3{margin:8px 0 -4px;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--ink);display:flex;align-items:center;gap:8px}
+.prose h3::before{content:"";width:10px;height:10px;background:var(--pink);border:1.5px solid var(--ink)}
+.prose p{margin:0;font-size:14px;line-height:1.5}
+.code{width:100%;min-height:80px;padding:10px;border-radius:10px;border:2px solid var(--ink);background:var(--paper-2);color:var(--ink);font:400 11.5px/1.4 var(--mono);word-break:break-all;resize:vertical}
+.setmsg{min-height:1.2em;margin:0;font:700 12px var(--mono);color:var(--blue);text-align:center}
+.pausebtns{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:6px}
+
+/* Loading screen: the ball hops between two walls */
+#boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:22px;background:radial-gradient(rgba(74,104,181,.1) 1px, transparent 1.4px) 0 0/7px 7px, var(--paper);transition:opacity .45s, visibility .45s}
+#boot.gone{opacity:0;visibility:hidden}
+.bshaft{position:relative;width:120px;height:90px;border-left:10px solid var(--blue);border-right:10px solid var(--blue);box-shadow:-3px 0 0 var(--ink),3px 0 0 var(--ink)}
+.bshaft i{position:absolute;bottom:10px;left:2px;width:30px;height:30px;border-radius:50%;background:var(--pink);border:2.5px solid var(--ink);box-shadow:3px 2px 0 var(--blue);animation:bhop .9s cubic-bezier(.5,0,.5,1) infinite alternate}
+@keyframes bhop{0%{transform:translate(0,0)}50%{transform:translate(34px,-40px)}100%{transform:translate(66px,0)}}
+#boot b{font:800 28px/1 var(--display);letter-spacing:-.04em;text-transform:uppercase;color:var(--ink);text-shadow:2px 2px 0 var(--pink)}
+#boot small{display:block;margin-top:6px;font:400 11px var(--mono);color:var(--ink-soft);text-align:center}
+
+/* "new version" banner */
+.updbar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translate(-50%,-160%);z-index:60;white-space:nowrap;padding:9px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--yellow);box-shadow:3px 3px 0 var(--ink);color:var(--ink);font:700 12px var(--mono);cursor:pointer;transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.updbar.show{transform:translate(-50%,0)}
+
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
 @keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @keyframes rise{from{transform:translateY(10px) rotate(-1deg)}to{transform:none}}
@@ -220,6 +274,8 @@ kbd{font:700 11px var(--mono);border:1.5px solid var(--ink);border-radius:4px;pa
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
+<div id="boot" role="status" aria-label="Loading"><div class="bshaft"><i></i></div><div><b>Wall Hop</b><small>inking the walls…</small></div></div>
+<button class="updbar" id="updbar" hidden>New version · tap to refresh</button>
 <div class="stage" id="stage">
   <canvas id="game" aria-label="Wall Hop game area"></canvas>
 
@@ -240,6 +296,9 @@ kbd{font:700 11px var(--mono);border:1.5px solid var(--ink);border-radius:4px;pa
       </button>
       <button class="icon-btn" id="boardBtn" aria-label="Leaderboard">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+      </button>
+      <button class="icon-btn" id="setBtn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
       </button></div>
     </div>
     <div class="card">
@@ -352,7 +411,18 @@ kbd{font:700 11px var(--mono);border:1.5px solid var(--ink);border-radius:4px;pa
   <section class="screen" id="pause" hidden>
     <div class="card">
       <h2 class="title" style="font-size:48px"><span class="w">Paused</span></h2>
-      <p class="hint">Tap anywhere or press <kbd>Space</kbd> to keep climbing.</p>
+      <p class="hint" id="pauseHint">Tap anywhere or press <kbd>Space</kbd> to keep climbing.</p>
+      <div class="pausebtns"><button class="btn primary" id="resumeBtn">Keep climbing</button><button class="btn ghost" id="quitBtn">Leave this run</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="settings" hidden>
+    <div class="panel">
+      <header class="panel-head">
+        <div><h2 id="setTitle">Settings</h2><p class="sub" id="setSub">sound, buzz and the small print</p></div>
+        <button class="icon-btn" id="setClose" aria-label="Close settings">×</button>
+      </header>
+      <div class="setbody" id="setBody"></div>
     </div>
   </section>
 
@@ -901,19 +971,74 @@ function renderAccount(){
   }[cloud.state];
 }
 
+/* ---------- settings kept on this device (not part of the account) ---------- */
+const PREF_KEY = 'wallhop.prefs';
+const prefs = (() => { const d = {music:true, musicVol:60, sfxVol:80, vib:true};
+  try { return Object.assign(d, JSON.parse(localStorage.getItem(PREF_KEY)) || {}); } catch(e){ return d; } })();
+const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch(e){} };
+function buzz(p){ try { if (prefs.vib && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(p); } catch(e){} }
+
 /* ---------- sound ---------- */
-let actx = null;
+let actx = null, sfxBus = null, musicBus = null;
+function audio(){
+  if (!actx){
+    try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; }
+    sfxBus = actx.createGain(); sfxBus.gain.value = prefs.sfxVol/100; sfxBus.connect(actx.destination);
+    musicBus = actx.createGain(); musicBus.gain.value = 0; const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+    musicBus.connect(lp).connect(actx.destination);
+  }
+  if (actx.state === 'suspended') actx.resume().catch(() => {});
+  return actx;
+}
 function tone(f1,f2,dur,type,vol,delay=0){
   const t = actx.currentTime + delay, o = actx.createOscillator(), gn = actx.createGain();
   o.type = type; o.frequency.setValueAtTime(f1,t); if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
   gn.gain.setValueAtTime(vol,t); gn.gain.exponentialRampToValueAtTime(.0008,t+dur);
-  o.connect(gn).connect(actx.destination); o.start(t); o.stop(t+dur+.02);
+  o.connect(gn).connect(sfxBus); o.start(t); o.stop(t+dur+.02);
 }
+/* original background loop, composed for Wall Hop: a bouncy C – Am – F – G groove.
+   Scheduled ahead on the audio clock, so the loop point never clicks or gaps. */
+const M_CH = [[48,[60,64,67]],[45,[57,60,64]],[41,[57,60,65]],[43,[59,62,67]]];
+const M_A = [[72,0,76,0,79,76,74,72],[69,0,72,0,76,0,74,72],[65,0,69,72,77,0,76,74],[74,0,71,0,67,0,null,null]];
+const M_B = [[79,0,77,76,74,0,76,0],[72,0,74,76,72,0,69,0],[77,76,74,72,69,0,72,0],[71,0,74,0,79,0,null,null]];
+const music = {
+  timer:0, next:0, step:0, bpm:112, nb:null, level:1,
+  vol(){ return .42 * prefs.musicVol/60 * this.level; },
+  start(){
+    if (!prefs.music || this.timer || document.hidden || !audio()) return;
+    if (!this.nb){ const len = Math.floor(actx.sampleRate*.05); this.nb = actx.createBuffer(1,len,actx.sampleRate); const d = this.nb.getChannelData(0); for (let i=0;i<len;i++) d[i] = Math.random()*2-1; }
+    musicBus.gain.cancelScheduledValues(actx.currentTime); musicBus.gain.setTargetAtTime(this.vol(), actx.currentTime, .4);
+    this.next = actx.currentTime + .08; this.timer = setInterval(() => this.tick(), 25);
+  },
+  stop(){ if (this.timer){ clearInterval(this.timer); this.timer = 0; } if (musicBus) musicBus.gain.setTargetAtTime(0, actx.currentTime, .1); },
+  setLevel(l){ this.level = l; if (this.timer && musicBus) musicBus.gain.setTargetAtTime(this.vol(), actx.currentTime, .15); },
+  tick(){ const spb = 60/this.bpm/2; while (this.next < actx.currentTime + .15){ this.play(this.step, this.next, spb); this.next += spb; this.step = (this.step+1) % 64; } },
+  note(m,t,d,type,v){ const f = 440*Math.pow(2,(m-69)/12), o = actx.createOscillator(), gn = actx.createGain(); o.type = type; o.frequency.setValueAtTime(f,t);
+    gn.gain.setValueAtTime(.0001,t); gn.gain.exponentialRampToValueAtTime(v,t+.012); gn.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(gn).connect(musicBus); o.start(t); o.stop(t+d+.04); },
+  hat(t,v){ const s = actx.createBufferSource(); s.buffer = this.nb; const f = actx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000;
+    const gn = actx.createGain(); gn.gain.setValueAtTime(v,t); gn.gain.exponentialRampToValueAtTime(.0001,t+.04); s.connect(f).connect(gn).connect(musicBus); s.start(t); s.stop(t+.05); },
+  kick(t){ const o = actx.createOscillator(), gn = actx.createGain(); o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(48,t+.1);
+    gn.gain.setValueAtTime(.2,t); gn.gain.exponentialRampToValueAtTime(.0001,t+.14); o.connect(gn).connect(musicBus); o.start(t); o.stop(t+.16); },
+  play(step,t,spb){
+    const half = step >= 32, s = step % 32, bar = Math.floor(s/8), e = s % 8, [root, chord] = M_CH[bar];
+    if (e === 0 || e === 3 || e === 4) this.note(root, t, spb*(e===3?.8:1.6), 'triangle', .2);
+    if (e === 6) this.note(root+12, t, spb*.8, 'triangle', .13);
+    if (e % 2 === 1) chord.forEach((n,i) => this.note(n+12, t+i*.012, spb*.5, 'sine', .028));
+    if (e % 2 === 1) this.hat(t, e === 3 || e === 7 ? .05 : .03);
+    if (e === 0 || e === 4) this.kick(t);
+    const mel = (half ? M_B : M_A)[bar], m = mel[e];
+    if (m){ let d = 1; while (e+d < 8 && mel[e+d] === 0) d++; this.note(m, t, spb*d*.92, 'square', .022); this.note(m+12, t, spb*Math.min(d,2)*.6, 'triangle', .03); }
+  }
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden) music.stop(); else music.start(); });
+addEventListener('pointerdown', () => music.start(), {capture:true});
+addEventListener('keydown', () => music.start(), {capture:true});
 function sfx(k){
+  if (k === 'die') buzz([50,40,110]); else if (k === 'best' || k === 'buy') buzz(30); else if (k === 'open') buzz([20,30,60]);
   if (save.muted) return;
   try {
-    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === 'suspended') actx.resume();
+    if (!audio()) return;
     if (k==='jump') tone(360,700,.16,'triangle',.11);
     else if (k==='land') tone(180,90,.08,'sine',.12);
     else if (k==='coin'){ tone(988,988,.07,'square',.04); tone(1319,1319,.14,'square',.04,.06); }
@@ -1270,7 +1395,7 @@ function render(now){
 
 /* ---------- screens ---------- */
 const hud = $('#hud'), hudM = $('#hudM'), hudC = $('#hudC'), preview = $('#preview');
-const SCREENS = ['menu','over','shop','pause','chest','board','album','unbox'];
+const SCREENS = ['menu','over','shop','pause','chest','board','album','unbox','settings'];
 function show(id){ for (const s of SCREENS) $('#'+s).hidden = s !== id; }
 function nextUnlock(){
   const c = SKINS.filter(f => !save.owned.includes(f.id)).sort((a,b) => a.price-b.price)[0];
@@ -1287,11 +1412,11 @@ function toMenu(){ mode = 'menu'; g = null; hud.hidden = true; refreshMenu(); sh
 function startGame(){
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   newGame(); mode = 'play'; show(null); hud.hidden = false; hudM.textContent = '0'; hudC.textContent = '0';
-  snap('zone_0', save.equip);
+  snap('zone_0', save.equip); armBack(); music.setLevel(1);
 }
 function showOver(){
   mode = 'dead';
-  $('#overNote').textContent = g.cause === 'saw' ? 'Caught by a saw' : 'Spiked!';
+  $('#overNote').textContent = g.cause === 'saw' ? 'Caught by a saw' : g.cause === 'quit' ? 'You climbed down' : 'Spiked!';
   $('#overM').textContent = g.final;
   $('#overBest').hidden = !g.newBest;
   $('#overRun').textContent = g.runCoins;
@@ -1300,8 +1425,95 @@ function showOver(){
   $('#overNext').innerHTML = nextUnlock();
   show('over');
 }
-function pause(){ if (mode === 'play' && g && !g.dead){ mode = 'paused'; show('pause'); } }
-function resume(){ if (mode === 'paused'){ mode = 'play'; show(null); } }
+function pause(){ if (mode === 'play' && g && !g.dead){ mode = 'paused'; show('pause'); music.setLevel(.35); } }
+function resume(){ if (mode === 'paused'){ mode = 'play'; show(null); music.setLevel(1); } }
+// leaving mid-run ends it like a fall: coins and height so far are kept
+function quitRun(){ if (mode === 'paused' && g && !g.dead){ mode = 'play'; show(null); music.setLevel(1); die('quit'); } }
+
+/* phone back button: pause first, never drop out of the game by accident */
+let backArmed = false;
+function armBack(){ if (backArmed) return; try { history.pushState({wh:1}, ''); backArmed = true; } catch(e){} }
+addEventListener('popstate', () => {
+  backArmed = false;
+  if (mode === 'play'){ pause(); armBack(); }
+  else if (mode === 'paused'){ armBack(); }
+  else if (!$('#settings').hidden){ closeSettings(); armBack(); }
+  else if (!$('#shop').hidden || !$('#board').hidden || !$('#album').hidden){ refreshMenu(); show('menu'); armBack(); }
+});
+
+/* settings */
+const APP_VERSION = '1.1';
+let setView = 'main', setFrom = 'menu';
+const swHTML = (k,on,label) => `<button class="sw" role="switch" data-sw="${k}" aria-checked="${on}" aria-label="${label}"></button>`;
+const SET_VIEWS = {
+  main: ['Settings', 'sound, buzz and the small print', () => `
+    <div class="srow"><div><b>Music</b><small>the background groove</small></div>${swHTML('music', prefs.music, 'Music')}
+      <input type="range" min="0" max="100" step="5" value="${prefs.musicVol}" data-rg="music" aria-label="Music volume"></div>
+    <div class="srow"><div><b>Sound effects</b><small>hops, coins, chests</small></div>${swHTML('sfx', !save.muted, 'Sound effects')}
+      <input type="range" min="0" max="100" step="5" value="${prefs.sfxVol}" data-rg="sfx" aria-label="Sound effects volume"></div>
+    <div class="srow"><div><b>Vibration</b><small>a buzz when you fall or score (Android)</small></div>${swHTML('vib', prefs.vib, 'Vibration')}</div>
+    <div class="slinks"><button class="slink" data-go="help">How to play</button><button class="slink" data-go="move">Move progress</button><button class="slink" data-go="about">About</button><button class="slink" data-go="close">Done</button></div>
+    <p class="sver">Wall Hop v${APP_VERSION}</p>`],
+  help: ['How to play', 'one button, two walls', () => `<div class="prose">
+    <h3>Hop</h3><p>Tap anywhere, click, or press <kbd>Space</kbd> (arrow keys and W A D work too) to hop to the other wall.</p>
+    <h3>Dodge</h3><p>Spikes stick out of the walls and saws slide across the shaft. Touch either and the run ends.</p>
+    <h3>Collect</h3><p>Grab coins on the way up. Spend them in the Shop on flags, balls and chests (Bronze, Silver, Gold).</p>
+    <h3>Climb</h3><p>Every 1000 m the scene changes: City, Night, Coral sky, Deep space and Confetti. Each one adds a photo to your caderneta.</p>
+    <h3>Pause</h3><p>Tap the pause button, press <kbd>Esc</kbd>, or use your phone's back button. The game also pauses when you switch apps.</p>
+    </div><button class="btn ghost" data-go="main">Back</button>`],
+  move: ['Move progress', 'take your coins and flags along', () => `<div class="prose">
+    <p>${cloud.state === 'synced' ? 'You are signed in, so progress follows your account. A save code works too:' : 'Progress is saved on this device only. No email, no password, nothing about you is sent anywhere.'}</p>
+    <h3>Take it with you</h3><p>Copy this code and paste it on your other phone or computer, under Settings → Move progress.</p>
+    <textarea class="code" id="saveOut" readonly>${makeSaveCode()}</textarea>
+    <button class="btn ghost" data-go="copy">Copy code</button>
+    <h3>Bring it here</h3><p>Paste a code from another device. It replaces the progress on this one.</p>
+    <textarea class="code" id="saveIn" placeholder="Paste a save code" spellcheck="false" autocomplete="off"></textarea>
+    <p class="setmsg" id="setMsg" aria-live="polite"></p>
+    <button class="btn primary" data-go="load">Load this code</button>
+    </div><button class="btn ghost" data-go="main">Back</button>`],
+  about: ['About', 'the small print', () => `<div class="prose">
+    <p>A one-button arcade climb, printed in three calm riso inks.</p>
+    <h3>Music &amp; sound</h3><p>The background groove and every sound effect are original, composed in code for this game and played live by your browser. Free, no samples, no licence needed.</p>
+    <h3>Fonts</h3><p>Bricolage Grotesque, Space Mono and Caveat, from Google Fonts under the SIL Open Font License.</p>
+    <h3>Privacy</h3><p>No ads, no tracking. On the website your progress stays on this device.</p>
+    <h3>Made by</h3><p>fcavaca, built with Claude. Version ${APP_VERSION}.</p>
+    </div><button class="btn ghost" data-go="main">Back</button>`],
+};
+function makeSaveCode(){ return 'WH1-' + btoa(unescape(encodeURIComponent(JSON.stringify(save)))); }
+function loadSaveCode(txt){
+  const s = (txt || '').trim().replace(/\s+/g, '');
+  if (!s.startsWith('WH1-')) throw new Error('not ours');
+  const d = JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))));
+  if (!d || typeof d !== 'object') throw new Error('bad');
+  Object.assign(save, {coins:d.coins, best:d.best, bestAt:d.bestAt, owned:d.owned, equip:d.equip, muted:d.muted, album:d.album});
+  cleanSave(); persist(); refreshMenu();
+}
+function renderSettings(v){
+  setView = v; const [t, sub, body] = SET_VIEWS[v];
+  $('#setTitle').textContent = t; $('#setSub').textContent = sub; $('#setBody').innerHTML = body(); $('#setBody').scrollTop = 0;
+}
+function openSettings(){ setFrom = !$('#over').hidden ? 'over' : 'menu'; renderSettings('main'); show('settings'); }
+function closeSettings(){ if (setFrom === 'over') show('over'); else { refreshMenu(); show('menu'); } }
+$('#setBody').addEventListener('click', e => {
+  const sw = e.target.closest('.sw');
+  if (sw){ const k = sw.dataset.sw;
+    if (k === 'music'){ prefs.music = !prefs.music; savePrefs(); if (prefs.music) music.start(); else music.stop(); sw.setAttribute('aria-checked', prefs.music); }
+    else if (k === 'sfx'){ save.muted = !save.muted; persist(); refreshMenu(); sw.setAttribute('aria-checked', !save.muted); sfx('coin'); }
+    else if (k === 'vib'){ prefs.vib = !prefs.vib; savePrefs(); sw.setAttribute('aria-checked', prefs.vib); buzz(40); }
+    return; }
+  const b = e.target.closest('[data-go]'); if (!b) return; const go = b.dataset.go;
+  if (go === 'close') closeSettings();
+  else if (go === 'copy'){ const t = $('#saveOut'); t.select(); const ok = () => { $('#setMsg').textContent = 'Copied.'; };
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(ok).catch(() => { try { document.execCommand('copy'); ok(); } catch(err){ $('#setMsg').textContent = 'Select the code and copy it.'; } }); }
+  else if (go === 'load'){ try { loadSaveCode($('#saveIn').value); sfx('buy'); renderSettings('move'); $('#setMsg').textContent = 'Loaded. Welcome back.'; } catch(err){ $('#setMsg').textContent = "That code doesn't look right. Copy the whole line."; $('#saveIn').classList.add('shake'); setTimeout(() => $('#saveIn').classList.remove('shake'), 320); } }
+  else if (SET_VIEWS[go]) renderSettings(go);
+});
+$('#setBody').addEventListener('input', e => {
+  const r = e.target.closest('[data-rg]'); if (!r) return; const p = +r.value;
+  if (r.dataset.rg === 'music'){ prefs.musicVol = p; savePrefs(); if (p > 0 && !prefs.music){ prefs.music = true; savePrefs(); $('[data-sw=music]').setAttribute('aria-checked', true); } music.start(); music.setLevel(music.level); }
+  else { prefs.sfxVol = p; savePrefs(); audio(); if (sfxBus) sfxBus.gain.value = p/100; if (p > 0 && save.muted){ save.muted = false; persist(); refreshMenu(); $('[data-sw=sfx]').setAttribute('aria-checked', true); } }
+});
+$('#setBody').addEventListener('change', e => { if (e.target.dataset && e.target.dataset.rg === 'sfx') sfx('coin'); });
 
 /* shop */
 let shopFrom = 'menu', shopTab = 'flag';
@@ -1718,6 +1930,10 @@ $('#overShop').onclick = () => openShop('over');
 $('#overMenu').onclick = toMenu;
 $('#shopClose').onclick = closeShop;
 $('#pauseBtn').onclick = pause;
+$('#resumeBtn').onclick = resume;
+$('#quitBtn').onclick = quitRun;
+$('#setBtn').onclick = openSettings;
+$('#setClose').onclick = closeSettings;
 $('#muteBtn').onclick = () => { save.muted = !save.muted; persist(); refreshMenu(); };
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 $('#chestOk').onclick = () => { chestState = null; renderShop(); show('shop'); };
@@ -1739,7 +1955,7 @@ stage.addEventListener('pointerdown', e => {
 const JUMP_KEYS = ['Space','ArrowUp','ArrowLeft','ArrowRight','KeyW','KeyA','KeyD'];
 document.addEventListener('keydown', e => {
   if (!JUMP_KEYS.includes(e.code)){
-    if (e.code === 'Escape'){ if (mode === 'play') pause(); else if (!$('#shop').hidden) closeShop(); else if (!$('#board').hidden || !$('#album').hidden){ refreshMenu(); show('menu'); } }
+    if (e.code === 'Escape'){ if (mode === 'play') pause(); else if (mode === 'paused') resume(); else if (!$('#settings').hidden){ if (setView === 'main') closeSettings(); else renderSettings('main'); } else if (!$('#shop').hidden) closeShop(); else if (!$('#board').hidden || !$('#album').hidden){ refreshMenu(); show('menu'); } }
     return;
   }
   if (mode === 'play'){ e.preventDefault(); if (!e.repeat) jump(); }
@@ -1766,8 +1982,24 @@ function frame(now){
 backfill(); refreshMenu(); renderAccount(); show('menu');
 requestAnimationFrame(frame);
 setTimeout(initCloud, 0);
+
+/* loading screen: wait for the fonts (canvas text uses them), at most 3 s */
+const bootStart = performance.now();
+function hideBoot(){ const b = $('#boot'); if (!b || b.classList.contains('gone')) return;
+  setTimeout(() => { b.classList.add('gone'); setTimeout(() => b.remove(), 600); }, Math.max(0, 700 - (performance.now() - bootStart))); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(hideBoot); else hideBoot();
+setTimeout(hideBoot, 3000);
+
+/* GitHub Pages only: offline play + "new version" notice */
+const onWeb = /github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+if (onWeb && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+function checkUpdate(){ if (!onWeb || !navigator.onLine) return;
+  fetch('version.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+    if (j && j.version && j.version !== APP_VERSION){ const u = $('#updbar'); u.hidden = false; requestAnimationFrame(() => u.classList.add('show')); }
+  }).catch(() => {}); }
+$('#updbar').onclick = () => location.reload();
+checkUpdate(); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
 })();
 </script>
 
-</body>
 </html>
