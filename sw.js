@@ -1,6 +1,6 @@
 // Offline support. Pages and game files: network first (so a new upload shows up at once),
 // with the saved copy as a fallback when there is no internet. Fonts and libraries: saved copy first.
-const CACHE = 'wall-hop-v1.3';
+const CACHE = 'wall-hop-v1.4';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']).catch(() => {})));
